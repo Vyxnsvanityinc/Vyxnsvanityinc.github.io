@@ -3,116 +3,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vyxns Vanity Inc — Designer Perfume &amp; Apparel</title>
-<meta name="description" content="Vyxns Vanity Inc — a designer perfume and apparel shop. Fragrances for her and for him, gift sets, best sellers, and sweaters &amp; knits. Coming soon.">
+<title>Vyxns Vanity Inc — Beauty. Confidence. You.</title>
+<meta name="description" content="Vyxns Vanity Inc — designer fragrance, hair tools, and apparel. Beauty. Confidence. You. Elevate Your Look. Own Your Vanity. Opening soon.">
 <style>
-  :root{--ink:#1c1714;--gold:#b08d57;--gold-light:#d9c29a;--cream:#faf6ef;--blush:#f3e7dc;--muted:#6f6259}
+  :root{
+    --black:#050506;--coal:#0b0b0e;--panel:#101014;--line:#2b2b33;
+    --silver:#c9c9d1;--silver-bright:#f2f2f5;--silver-dim:#8e8e99;--white:#ffffff;
+    --serif:Didot,"Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --script:"Snell Roundhand","Brush Script MT","Segoe Script","Apple Chancery",cursive;
+  }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);line-height:1.6}
-  header{position:sticky;top:0;background:rgba(250,246,239,.95);border-bottom:1px solid var(--gold-light);padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;z-index:10}
-  .logo{font-size:1.4rem;letter-spacing:.18em;text-transform:uppercase}
-  .logo span{color:var(--gold)}
-  nav a{color:var(--ink);text-decoration:none;margin-left:1.25rem;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
-  nav a:hover{color:var(--gold)}
-  .hero{text-align:center;padding:6rem 1.5rem 5rem;background:linear-gradient(180deg,var(--blush),var(--cream))}
-  .eyebrow{letter-spacing:.35em;text-transform:uppercase;font-size:.8rem;color:var(--gold);margin-bottom:1.25rem}
-  h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:normal;line-height:1.15;margin-bottom:1.25rem}
-  h1 em{color:var(--gold)}
-  .hero p{max-width:38rem;margin:0 auto 2rem;color:var(--muted);font-size:1.1rem}
-  .btn{display:inline-block;padding:.85rem 2.2rem;border:1px solid var(--ink);color:var(--ink);text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;transition:all .25s}
-  .btn:hover{background:var(--ink);color:var(--cream)}
-  .rule{width:4rem;height:1px;background:var(--gold);margin:0 auto}
-  section{max-width:72rem;margin:0 auto;padding:4.5rem 1.5rem}
-  h2{text-align:center;font-weight:normal;font-size:2rem;letter-spacing:.08em;margin-bottom:.75rem}
-  .section-sub{text-align:center;color:var(--muted);max-width:36rem;margin:0 auto 2.75rem}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.5rem}
-  .card{background:#fff;border:1px solid #eadfce;padding:2.5rem 1.75rem;text-align:center;transition:transform .25s,box-shadow .25s}
-  .card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(28,23,20,.08)}
-  .card .icon{font-size:2rem;color:var(--gold);margin-bottom:1rem}
-  .card h3{font-weight:normal;font-size:1.35rem;letter-spacing:.06em;margin-bottom:.6rem}
-  .card p{color:var(--muted);font-size:.95rem;margin-bottom:1.25rem}
-  .badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--gold);color:var(--gold);border-radius:999px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
-  .band{background:var(--ink);color:var(--cream);text-align:center;padding:4.5rem 1.5rem}
-  .band h2{color:var(--cream)}
-  .band p{color:var(--gold-light);max-width:36rem;margin:0 auto}
-  footer{text-align:center;padding:2.5rem 1.5rem;color:var(--muted);font-size:.9rem;border-top:1px solid #eadfce}
-  footer .logo{font-size:1.05rem;margin-bottom:.5rem;color:var(--ink)}
+  html{scroll-behavior:smooth}
+  body{background:var(--black);color:var(--silver-bright);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  /* ---- crystal facet texture (pure CSS) ---- */
+  .facet{
+    background-color:#17171c;
+    background-image:
+      linear-gradient(115deg,transparent 0 44%,rgba(255,255,255,.35) 44% 44.6%,transparent 44.6%),
+      linear-gradient(65deg,transparent 0 62%,rgba(255,255,255,.22) 62% 62.5%,transparent 62.5%),
+      conic-gradient(from 205deg at 18% 30%,#3d3d46 0deg,#101014 70deg,#565661 130deg,#0a0a0d 200deg,#2e2e36 290deg,#3d3d46 360deg),
+      conic-gradient(from 25deg at 78% 65%,#4a4a54 0deg,#0c0c0f 80deg,#6a6a75 150deg,#121216 230deg,#33333c 320deg,#4a4a54 360deg),
+      conic-gradient(from 140deg at 55% 15%,#2a2a31 0deg,#08080a 90deg,#45454f 170deg,#0e0e11 260deg,#2a2a31 360deg);
+    background-size:220px 220px,260px 260px,180px 180px,210px 210px,160px 160px;
+  }
+  .facet-band{height:14px;border-top:1px solid #4a4a54;border-bottom:1px solid #000}
+  .divider{display:flex;align-items:center;gap:1rem;max-width:34rem;margin:0 auto}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--silver-dim),transparent)}
+  .divider .gem{color:var(--silver);font-size:.7rem}
+  /* ---- top bar ---- */
+  header{position:sticky;top:0;z-index:20;background:rgba(5,5,6,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:.9rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:.9rem;text-decoration:none}
+  .brand .vv-mini{position:relative;font-family:var(--serif);font-weight:700;font-size:1.9rem;line-height:1;letter-spacing:-.28em;color:transparent;-webkit-text-stroke:1.3px var(--silver-bright)}
+  .brand .script{font-family:var(--script);font-size:1.65rem;color:var(--white);transform:rotate(-3deg)}
+  nav{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem}
+  nav a{text-decoration:none;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--silver)}
+  nav a:hover{color:var(--white)}
+  /* ---- hero ---- */
+  .hero{position:relative;text-align:center;padding:7rem 1.5rem 6.5rem;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 38%,#1c1c22 0%,var(--black) 70%)}
+  .sparkle{position:absolute;color:#dcdce4;opacity:.55;animation:glint 4.5s ease-in-out infinite;pointer-events:none}
+  @keyframes glint{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.85;transform:scale(1.15)}}
+  .eyebrow{font-size:.72rem;letter-spacing:.5em;text-transform:uppercase;color:var(--silver-dim);margin-bottom:2.5rem}
+  .logo-lockup{position:relative;display:inline-block;margin-bottom:2.75rem;padding:0 1rem}
+  .logo-lockup .vv{font-family:var(--serif);font-weight:700;font-size:clamp(7rem,22vw,13rem);line-height:.95;letter-spacing:-.24em;padding-right:.24em;color:transparent;-webkit-text-stroke:2px #e9e9ee;text-shadow:0 0 42px rgba(220,220,232,.14)}
+  .logo-lockup .script{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-5deg);font-family:var(--script);font-size:clamp(2.6rem,9vw,5rem);color:var(--white);white-space:nowrap;text-shadow:0 2px 18px rgba(0,0,0,.9),0 0 34px rgba(255,255,255,.25)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,6vw,3.9rem);letter-spacing:.14em;text-transform:uppercase;line-height:1.25;margin-bottom:1.75rem}
+  .hero .lede{max-width:40rem;margin:0 auto 1.25rem;color:var(--silver);font-size:1.08rem;font-weight:300}
+  .hero .note{max-width:36rem;margin:0 auto 3rem;color:var(--silver-dim);font-size:.95rem;font-weight:300}
+  .hero .tagline{font-family:var(--serif);font-style:italic;font-size:1.3rem;letter-spacing:.06em;color:var(--silver-bright)}
+  /* ---- sections ---- */
+  section{max-width:74rem;margin:0 auto;padding:6.5rem 1.5rem}
+  .kicker{text-align:center;font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:var(--silver-dim);margin-bottom:1.25rem}
+  h2{text-align:center;font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.9rem);letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.5rem}
+  .section-sub{text-align:center;color:var(--silver);font-weight:300;max-width:38rem;margin:0 auto 3.5rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:1.75rem}
+  .card{background:linear-gradient(180deg,var(--panel),var(--coal));border:1px solid var(--line);text-align:center;padding-bottom:2.75rem;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+  .card:hover{transform:translateY(-5px);border-color:#55555f;box-shadow:0 24px 50px rgba(0,0,0,.65)}
+  .card .facet-strip{height:9px;margin-bottom:2.5rem;border-bottom:1px solid #000}
+  .card .gem{color:var(--silver);font-size:1rem;margin-bottom:1.1rem}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:1.45rem;letter-spacing:.1em;text-transform:uppercase;padding:0 1.5rem;margin-bottom:.9rem}
+  .card p{color:var(--silver);font-weight:300;font-size:.95rem;padding:0 1.9rem;margin-bottom:1.9rem}
+  .badge{display:inline-block;padding:.45rem 1.3rem .45rem 1.55rem;border:1px solid #55555f;color:var(--silver-bright);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase}
+  /* ---- beauty bar ---- */
+  .beauty-bar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:radial-gradient(ellipse 65% 80% at 50% 50%,#17171d 0%,var(--black) 75%)}
+  .beauty-bar .script-accent{text-align:center;font-family:var(--script);font-size:2.4rem;color:var(--white);transform:rotate(-3deg);margin-bottom:1rem}
+  .beauty-bar p{max-width:42rem;margin:0 auto 1.4rem;text-align:center;color:var(--silver);font-weight:300}
+  .beauty-bar p:last-of-type{margin-bottom:0}
+  /* ---- footer ---- */
+  footer{text-align:center;padding:5rem 1.5rem 4rem}
+  footer .script{font-family:var(--script);font-size:2.6rem;color:var(--white);transform:rotate(-3deg);margin-bottom:1.5rem}
+  footer .handle{display:inline-block;font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:var(--silver-bright);border-bottom:1px solid #55555f;padding-bottom:.35rem;margin-bottom:1.75rem}
+  footer .handle:hover{color:var(--white);border-color:var(--silver-bright)}
+  footer .motto{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--silver);margin-bottom:.6rem}
+  footer .tagline{font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--silver-dim);margin-bottom:2.25rem}
+  footer .copy{font-size:.8rem;color:var(--silver-dim);font-weight:300}
+  @media(max-width:640px){
+    header{justify-content:center;text-align:center}
+    nav{justify-content:center}
+    .hero{padding:5rem 1.25rem 4.5rem}
+    section{padding:4.5rem 1.25rem}
+  }
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo">Vyxns <span>Vanity</span> Inc</div>
+  <a class="brand" href="#top" aria-label="Vyxns Vanity Inc — home">
+    <span class="vv-mini">VV</span>
+    <span class="script">Vyxn's Vanity</span>
+  </a>
   <nav>
     <a href="#for-her">For Her</a>
     <a href="#for-him">For Him</a>
     <a href="#gift-sets">Gift Sets</a>
     <a href="#best-sellers">Best Sellers</a>
     <a href="#under-99">Under $99</a>
+    <a href="#hair-tools">Hair Tools</a>
     <a href="#apparel">Apparel</a>
+    <a href="#beauty-bar">The Beauty Bar</a>
   </nav>
 </header>
 
-<main>
+<main id="top">
   <div class="hero">
-    <p class="eyebrow">Designer Perfume &amp; Apparel</p>
-    <h1>Wear the scent.<br><em>Own the moment.</em></h1>
-    <p>Vyxns Vanity Inc is a designer perfume and apparel shop, curating elegant fragrances and timeless pieces made to be noticed. Our collection is being prepared — explore the categories arriving soon.</p>
-    <a class="btn" href="#collections">Explore Collections</a>
+    <span class="sparkle" style="top:14%;left:16%">&#10022;</span>
+    <span class="sparkle" style="top:22%;right:14%;animation-delay:1.4s">&#10022;</span>
+    <span class="sparkle" style="top:64%;left:10%;animation-delay:2.6s;font-size:.75rem">&#10022;</span>
+    <span class="sparkle" style="top:72%;right:11%;animation-delay:.8s;font-size:.8rem">&#10022;</span>
+    <p class="eyebrow">Vyxns Vanity Inc</p>
+    <div class="logo-lockup" aria-label="Vyxn's Vanity">
+      <div class="vv">VV</div>
+      <div class="script">Vyxn's Vanity</div>
+    </div>
+    <h1>Beauty. Confidence. You.</h1>
+    <p class="lede">Designer fragrance, hair tools, and apparel — curated with an eye for the exquisite. Our collections are coming soon.</p>
+    <p class="note">We are purchasing wholesale now and preparing to open soon. Follow along as the vanity takes shape.</p>
+    <div class="divider" aria-hidden="true"><span class="gem">&#9670;</span></div>
+    <p class="tagline" style="margin-top:2.25rem">Elevate Your Look. Own Your Vanity.</p>
   </div>
 
+  <div class="facet facet-band" aria-hidden="true"></div>
+
   <section id="collections">
-    <h2>Our Collections</h2>
-    <p class="section-sub">From signature scents to soft knits, every collection is on its way. Products are coming soon.</p>
+    <p class="kicker">The Collections</p>
+    <h2>Coming Soon</h2>
+    <p class="section-sub">Each collection is being hand-selected now. Designer originals only — no clones, ever.</p>
     <div class="grid">
       <article class="card" id="for-her">
-        <div class="icon">&#10047;</div>
+        <div class="facet facet-strip"></div>
+        <div class="gem">&#9670;</div>
         <h3>For Her</h3>
-        <p>Elegant designer fragrances for her — floral, warm, and unforgettable.</p>
+        <p>Designer original fragrances for her — luminous, elegant, unforgettable.</p>
         <span class="badge">Coming Soon</span>
       </article>
       <article class="card" id="for-him">
-        <div class="icon">&#10022;</div>
+        <div class="facet facet-strip"></div>
+        <div class="gem">&#9670;</div>
         <h3>For Him</h3>
-        <p>Bold, refined scents for him — from fresh and clean to rich and woody.</p>
+        <p>Designer original fragrances for him — refined, assured, quietly powerful.</p>
         <span class="badge">Coming Soon</span>
       </article>
       <article class="card" id="gift-sets">
-        <div class="icon">&#10087;</div>
+        <div class="facet facet-strip"></div>
+        <div class="gem">&#9670;</div>
         <h3>Gift Sets</h3>
-        <p>Beautifully paired fragrance gift sets, ready for every occasion.</p>
+        <p>Beautifully composed designer gift sets, ready for life's finest occasions.</p>
         <span class="badge">Coming Soon</span>
       </article>
       <article class="card" id="best-sellers">
-        <div class="icon">&#9733;</div>
+        <div class="facet facet-strip"></div>
+        <div class="gem">&#9670;</div>
         <h3>Best Sellers</h3>
-        <p>The most-loved fragrances and favorites our customers reach for first.</p>
+        <p>The most coveted scents and pieces — the ones everyone asks about.</p>
         <span class="badge">Coming Soon</span>
       </article>
       <article class="card" id="under-99">
-        <div class="icon">&#10048;</div>
+        <div class="facet facet-strip"></div>
+        <div class="gem">&#9670;</div>
         <h3>Under $99</h3>
-        <p>Designer quality at an accessible price — luxury that fits your budget.</p>
+        <p>Designer originals at a more accessible price — luxury, thoughtfully priced.</p>
+        <span class="badge">Coming Soon</span>
+      </article>
+      <article class="card" id="hair-tools">
+        <div class="facet facet-strip"></div>
+        <div class="gem">&#9670;</div>
+        <h3>Hair Tools</h3>
+        <p>Salon-worthy tools for a flawless finish, from first pass to final shine.</p>
         <span class="badge">Coming Soon</span>
       </article>
       <article class="card" id="apparel">
-        <div class="icon">&#10051;</div>
+        <div class="facet facet-strip"></div>
+        <div class="gem">&#9670;</div>
         <h3>Apparel — Sweaters &amp; Knits</h3>
-        <p>Cozy, elegant sweaters and knits to complete the look.</p>
+        <p>Soft, elegant sweaters and knits to complete the look, season after season.</p>
         <span class="badge">Coming Soon</span>
       </article>
     </div>
   </section>
 
-  <div class="band">
-    <h2>Something Beautiful Is Coming</h2>
-    <p>We are putting the finishing touches on the Vyxns Vanity Inc shop. Check back soon for our designer perfume and apparel collections.</p>
+  <div class="beauty-bar" id="beauty-bar">
+    <section>
+      <div class="script-accent">Vyxn's Vanity</div>
+      <p class="kicker">The Experience</p>
+      <h2>The Beauty Bar</h2>
+      <p>More than a shop, Vyxns Vanity Inc is a beauty bar experience — a crystal-wrapped kiosk and pop-up where vanity mirrors glow, fragrance is discovered slowly, and every guest is treated like the main event.</p>
+      <p>Come sit at the vanity, find your signature scent, and leave feeling like the most polished version of yourself.</p>
+    </section>
   </div>
+
+  <div class="facet facet-band" aria-hidden="true"></div>
 </main>
 
 <footer>
-  <div class="logo">Vyxns <span>Vanity</span> Inc</div>
-  <p>Designer perfume &amp; apparel — coming soon.</p>
-  <p>&copy; 2026 Vyxns Vanity Inc. All rights reserved.</p>
+  <div class="script">Vyxn's Vanity</div>
+  <a class="handle" href="https://www.instagram.com/vyxns_vanity_inc">@vyxns_vanity_inc</a>
+  <p class="motto">Because your vanity deserves the best.</p>
+  <p class="tagline">Beauty. Confidence. You.</p>
+  <p class="copy">&copy; 2026 Vyxns Vanity Inc. All rights reserved.</p>
 </footer>
+
 </body>
 </html>
