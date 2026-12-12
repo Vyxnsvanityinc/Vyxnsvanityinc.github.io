@@ -103,6 +103,32 @@ footer p{color:#9a9a9a;letter-spacing:.26em;text-transform:uppercase;font-size:1
  .entries{grid-template-columns:1fr}
  .photo{height:280px}.photo img{height:260px}
 }
+
+/* Left category sidebar (preview v14) */
+.layout{display:grid;grid-template-columns:232px minmax(0,1fr);align-items:start;max-width:1440px;margin:auto}
+.sidebar{position:sticky;top:84px;padding:38px 10px 38px clamp(18px,3vw,44px)}
+.sidebar h2{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:#8f8f8f;font-weight:500;margin:0 0 16px 14px}
+.side-link{display:block;width:100%;text-align:left;font:inherit;font-style:italic;background:transparent;border:0;border-left:1px solid transparent;color:#bdbdbd;padding:11px 14px;cursor:pointer;transition:.25s}
+.side-link span{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;font-weight:600;line-height:1.15}
+.side-link small{display:block;margin-top:2px;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#7d7d7d}
+.side-link:hover{color:#fff;border-left-color:#555;transform:translateX(3px)}
+.side-link.active{color:#fff;border-left-color:#e8e8e8;background:linear-gradient(90deg,rgba(255,255,255,.09),transparent 78%)}
+.side-link.active small{color:#b5b5b5}
+.layout .wrap{max-width:1180px;width:100%}
+.coming{text-align:center;padding:10px 0 30px}
+.coming p{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:23px;color:#a9a9a9;line-height:1.6;max-width:560px;margin:14px auto 28px}
+@media(max-width:900px){
+ .layout{display:block}
+ .sidebar{position:static;padding:16px 12px 6px}
+ .sidebar h2{display:none}
+ .side-list{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+ .side-list::-webkit-scrollbar{display:none}
+ .side-link{flex:0 0 auto;width:auto;border:1px solid #333;border-radius:999px;padding:10px 18px;text-align:center}
+ .side-link span{font-size:19px;white-space:nowrap}
+ .side-link small{display:none}
+ .side-link:hover{transform:none}
+ .side-link.active{background:#f0f0f0;color:#000;border-color:#f0f0f0}
+}
 </style>
 </head>
 <body>
@@ -115,6 +141,22 @@ footer p{color:#9a9a9a;letter-spacing:.26em;text-transform:uppercase;font-size:1
     <button class="tab" role="tab" id="tab-him" aria-selected="false" data-view="him">For Him</button>
   </div>
 </nav>
+<div class="layout">
+<aside class="sidebar" aria-label="Shop categories">
+  <h2>Shop</h2>
+  <div class="side-list">
+      <button class="side-link" data-view="home"><span>Home</span></button>
+      <button class="side-link" data-view="halo"><span>Vyxn&rsquo;s Halo</span><small>100% Human Hair</small></button>
+      <button class="side-link" data-view="her"><span>For Her</span><small>Perfume</small></button>
+      <button class="side-link" data-view="him"><span>For Him</span><small>Cologne</small></button>
+      <button class="side-link" data-view="gift-sets"><span>Gift Sets</span></button>
+      <button class="side-link" data-view="best-sellers"><span>Best Sellers</span></button>
+      <button class="side-link" data-view="under-99"><span>Under $99</span></button>
+      <button class="side-link" data-view="new-arrivals"><span>New Arrivals</span></button>
+      <button class="side-link" data-view="hair-tools"><span>Hair Tools</span></button>
+      <button class="side-link" data-view="apparel"><span>Apparel</span><small>Sweaters &amp; Knits</small></button>
+  </div>
+</aside>
 <main class="wrap">
 
 <!-- HOME: halo hero only. Fragrances live on the For Her / For Him tab pages. -->
@@ -170,7 +212,43 @@ footer p{color:#9a9a9a;letter-spacing:.26em;text-transform:uppercase;font-size:1
   </div>
 </section>
 
+
+<section class="view" id="view-halo">
+  <div class="page-head"><small>100% Human Hair</small><h2>Vyxn&rsquo;s Halo</h2></div>
+  <div class="coming"><p>Coming Soon 2027. Our signature halo, in the matte black box you approved &mdash; be first to know when she arrives.</p><button class="notify">Join the Waitlist</button></div>
+</section>
+
+<section class="view" id="view-gift-sets">
+  <div class="page-head"><small>Vyxn&rsquo;s Vanity Inc</small><h2>Gift Sets</h2></div>
+  <div class="coming"><p>Curated sets for giving, coming soon.</p><button class="notify">Join the Waitlist</button></div>
+</section>
+
+<section class="view" id="view-best-sellers">
+  <div class="page-head"><small>Vyxn&rsquo;s Vanity Inc</small><h2>Best Sellers</h2></div>
+  <div class="coming"><p>The pieces everyone reaches for, coming soon.</p><button class="notify">Join the Waitlist</button></div>
+</section>
+
+<section class="view" id="view-under-99">
+  <div class="page-head"><small>Vyxn&rsquo;s Vanity Inc</small><h2>Under $99</h2></div>
+  <div class="coming"><p>Luxury, under ninety-nine. Coming soon.</p><button class="notify">Join the Waitlist</button></div>
+</section>
+
+<section class="view" id="view-new-arrivals">
+  <div class="page-head"><small>Vyxn&rsquo;s Vanity Inc</small><h2>New Arrivals</h2></div>
+  <div class="coming"><p>Fresh drops, coming soon.</p><button class="notify">Join the Waitlist</button></div>
+</section>
+
+<section class="view" id="view-hair-tools">
+  <div class="page-head"><small>Vyxn&rsquo;s Vanity Inc</small><h2>Hair Tools</h2></div>
+  <div class="coming"><p>Professional tools, coming soon.</p><button class="notify">Join the Waitlist</button></div>
+</section>
+
+<section class="view" id="view-apparel">
+  <div class="page-head"><small>Vyxn&rsquo;s Vanity Inc</small><h2>Apparel</h2></div>
+  <div class="coming"><p>Sweaters &amp; knits, coming soon.</p><button class="notify">Join the Waitlist</button></div>
+</section>
 </main>
+</div>
 <footer>
   <div class="fl">Vyxn&rsquo;s Vanity Inc</div>
   <p>Established 2020</p>
@@ -178,16 +256,20 @@ footer p{color:#9a9a9a;letter-spacing:.26em;text-transform:uppercase;font-size:1
 </footer>
 <script>
 (function(){
-  var views={home:'view-home',her:'view-her',him:'view-him'};
+  var views={home:'view-home',halo:'view-halo',her:'view-her',him:'view-him','gift-sets':'view-gift-sets','best-sellers':'view-best-sellers','under-99':'view-under-99','new-arrivals':'view-new-arrivals','hair-tools':'view-hair-tools',apparel:'view-apparel'};
   function show(name,push){
     if(!views[name])name='home';
     Object.keys(views).forEach(function(k){
       document.getElementById(views[k]).classList.toggle('active',k===name);
       var t=document.getElementById('tab-'+k);
       if(t)t.setAttribute('aria-selected',k===name?'true':'false');
+      document.querySelectorAll('.side-link[data-view="'+k+'"]').forEach(function(s){
+        s.classList.toggle('active',k===name);
+        if(k===name)s.setAttribute('aria-current','page');else s.removeAttribute('aria-current');
+      });
     });
     if(push!==false){
-      var hash=name==='home'?'#home':(name==='her'?'#for-her':'#for-him');
+      var hash='#'+(name==='her'?'for-her':(name==='him'?'for-him':name));
       if(location.hash!==hash)history.pushState(null,'',hash);
     }
     window.scrollTo({top:0,behavior:'smooth'});
@@ -196,8 +278,10 @@ footer p{color:#9a9a9a;letter-spacing:.26em;text-transform:uppercase;font-size:1
     el.addEventListener('click',function(){show(el.getAttribute('data-view'));});
   });
   function fromHash(){
-    if(location.hash==='#for-her')show('her',false);
-    else if(location.hash==='#for-him')show('him',false);
+    var h=location.hash.replace('#','');
+    if(h==='for-her')show('her',false);
+    else if(h==='for-him')show('him',false);
+    else if(views[h])show(h,false);
     else show('home',false);
   }
   window.addEventListener('hashchange',fromHash);
