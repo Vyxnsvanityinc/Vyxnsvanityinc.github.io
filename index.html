@@ -128,14 +128,13 @@ footer p{color:#9a9a9a;letter-spacing:.26em;text-transform:uppercase;font-size:1
     <div class="wordmark">Vyxn&rsquo;s Vanity Inc</div>
     <div class="est">Established 2020</div>
     <p class="tagline">Beauty. Confidence. You.</p>
-    <p class="tagline2">Elevate Your Look. Own Your Vanity.</p>
+    <p class="tagline2">Value Your Look. Own Your Vanity.</p>
   </div>
 
   <div class="waitlist">
     <h2>Be First to Know</h2>
     <p>Join the waitlist for first access to Vyxn&rsquo;s Halo and our designer fragrance collection.</p>
-    <!-- TODO: connect this form to an email provider (e.g. Mailchimp / Square / Shopify) before launch.
-         Until then, signups are only saved in the visitor's own browser (localStorage) and are not sent anywhere. -->
+    <!-- Waitlist signups forward to Cierra's email via FormSubmit. -->
     <form id="waitlist-form" novalidate>
       <input type="email" id="waitlist-email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required>
       <button type="submit">Join the Waitlist</button>
@@ -224,8 +223,19 @@ footer p{color:#9a9a9a;letter-spacing:.26em;text-transform:uppercase;font-size:1
       list.push({email:email,at:new Date().toISOString()});
       localStorage.setItem('vyxns-waitlist',JSON.stringify(list));
     }catch(err){}
-    form.style.display='none';
-    document.getElementById('waitlist-thanks').style.display='block';
+    var btn=form.querySelector('button'); btn.disabled=true; btn.textContent='Joining...';
+    fetch('https://formsubmit.co/ajax/cierramiura7@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({email:email,_subject:"New Vyxn's Vanity waitlist signup",_template:'table',message:'New waitlist signup from vyxnsvanityinc.com: '+email})
+    }).then(function(r){return r.json();}).then(function(){
+      form.style.display='none';
+      document.getElementById('waitlist-thanks').style.display='block';
+    }).catch(function(){
+      btn.disabled=false; btn.textContent='Join the Waitlist';
+      document.getElementById('waitlist-thanks').textContent='Please try again, love.';
+      document.getElementById('waitlist-thanks').style.display='block';
+    });
   });
 })();
 </script>
