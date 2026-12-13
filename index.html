@@ -145,6 +145,45 @@ footer p{color:#9a9a9a;letter-spacing:.26em;text-transform:uppercase;font-size:1
 .halo-slide img{width:100%;height:auto;display:block;border:1px solid #2b2b2b;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.9)}
 .halo-slide figcaption{margin-top:12px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#a8a8a8}
 .halo-swipe{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#8f8f8f;margin-top:2px}
+
+/* Subscriptions category (approved Dec 12) */
+.subx{--sub-cardw:300px;--sub-radius:340px;text-align:center;padding:26px 0 56px;background:radial-gradient(ellipse at 50% 0%,#161616,transparent 68%);font-style:normal}
+.subx .subx-badge{display:inline-block;border:1px solid #4a4a4a;border-radius:999px;padding:9px 22px;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:#e2e2e2}
+.subx h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(36px,6vw,68px);letter-spacing:.2em;text-indent:.2em;color:#f4f4f4;text-shadow:0 1px 0 #888,0 3px 18px rgba(255,255,255,.25);margin-top:20px}
+.subx .subx-lede{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(21px,3vw,29px);color:#e8e8e8;margin:12px auto 0;max-width:760px;line-height:1.4}
+.subx .subx-hint{margin-top:18px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#9a9a9a}
+.subx-stage{position:relative;height:560px;max-width:980px;margin:10px auto 0;perspective:1400px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden}
+.subx-stage:active{cursor:grabbing}
+.subx-ring{position:absolute;left:50%;top:52%;width:var(--sub-cardw);height:430px;margin-left:calc(var(--sub-cardw)/-2);margin-top:-215px;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.22,.9,.28,1)}
+.subx-card{position:absolute;inset:0;border:1px solid #3a3a3a;border-radius:16px;padding:34px 26px 28px;background:linear-gradient(180deg,#141414,#050505);box-shadow:0 30px 80px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.1);overflow:hidden;text-align:center;backface-visibility:hidden}
+.subx-card:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 18% 12%,#fff 0 1px,transparent 2px),radial-gradient(circle at 82% 20%,#ddd 0 1px,transparent 2px),radial-gradient(circle at 64% 8%,#fff 0 1.5px,transparent 3px),radial-gradient(circle at 30% 88%,#bbb 0 1px,transparent 2px);opacity:.75;pointer-events:none}
+.subx-card.vip{border-color:#777;background:linear-gradient(180deg,#1d1d1d,#060606)}
+.subx-card .subx-vv{font-family:'Cormorant Garamond',Georgia,serif;font-size:42px;letter-spacing:.08em;color:#f2f2f2;text-shadow:0 1px 0 #888,0 3px 16px rgba(255,255,255,.35)}
+.subx-card h3{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:34px;line-height:1.1;margin-top:8px;color:#f4f4f4;min-height:76px;display:flex;align-items:center;justify-content:center}
+.subx-price{font-size:42px;font-weight:500;margin-top:8px;color:#fff}.subx-price small{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#a8a8a8}
+.subx-items{margin-top:14px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#d8d8d8}
+.subx-card p{color:#cfcfcf;font-size:14px;line-height:1.6;margin-top:14px;min-height:66px}
+.subx-see{margin-top:20px;padding:12px 28px;border-radius:999px;border:1px solid #888;background:transparent;color:#f0f0f0;font-size:10px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;position:relative;font-family:inherit}
+.subx-see:hover{background:linear-gradient(180deg,#f6f6f6,#bdbdbd);color:#0a0a0a}
+.subx-navrow{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:2px}
+.subx-arrow{width:46px;height:46px;border-radius:50%;border:1px solid #555;background:#0a0a0a;color:#eee;font-size:20px;cursor:pointer}
+.subx-dots{display:flex;gap:10px}.subx-dot{width:9px;height:9px;border-radius:50%;border:1px solid #888;background:transparent;cursor:pointer;padding:0}.subx-dot.on{background:#eee}
+.subx-detail{max-width:820px;margin:34px auto 0;border:1px solid #333;border-radius:16px;padding:36px 30px;background:linear-gradient(180deg,#101010,#050505);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.subx-detail .subx-kicker{font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:#9a9a9a}
+.subx-detail h3{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(32px,5vw,46px);color:#f4f4f4;margin-top:10px}
+.subx-detail .subx-dprice{font-size:30px;margin-top:8px}.subx-detail .subx-dprice small{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#a8a8a8}
+.subx-detail p{color:#d5d5d5;font-size:15px;line-height:1.75;margin:16px auto 0;max-width:680px}
+.subx-detail ul{list-style:none;margin-top:18px;color:#e8e8e8;font-size:14px;line-height:2.05}
+.subx-detail ul li:before{content:"\25C6  ";color:#c9c9c9;font-size:9px;vertical-align:2px}
+.subx-btn{display:inline-block;margin-top:26px;padding:15px 36px;border-radius:999px;background:linear-gradient(180deg,#f6f6f6,#bdbdbd);color:#0a0a0a;font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.subx-mystery{max-width:920px;margin:46px auto 0;border-top:1px solid #222;padding-top:36px}
+.subx-mystery h3{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(28px,4vw,40px);color:#f2f2f2}
+.subx-mystery p{color:#cfcfcf;font-size:15px;line-height:1.8;margin:14px auto 0;max-width:780px}
+.subx-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.subx-chip{border:1px solid #3d3d3d;border-radius:999px;padding:10px 18px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#e2e2e2}
+.subx-note{margin-top:30px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#8d8d8d;line-height:2}
+@media(max-width:760px){.subx{--sub-cardw:252px;--sub-radius:238px}.subx-stage{height:540px}.subx-card h3{font-size:30px}}
+
 </style>
 </head>
 <body>
@@ -171,6 +210,7 @@ footer p{color:#9a9a9a;letter-spacing:.26em;text-transform:uppercase;font-size:1
       <button class="side-link" data-view="new-arrivals"><span>New Arrivals</span></button>
       <button class="side-link" data-view="hair-tools"><span>Hair Tools</span></button>
       <button class="side-link" data-view="apparel"><span>Apparel</span><small>Sweaters &amp; Knits</small></button>
+      <button class="side-link" data-view="subscriptions"><span>Subscriptions</span><small>Monthly Mystery Box</small></button>
   </div>
 </aside>
 <main class="wrap">
@@ -274,6 +314,34 @@ footer p{color:#9a9a9a;letter-spacing:.26em;text-transform:uppercase;font-size:1
   <div class="page-head"><small>Vyxn&rsquo;s Vanity Inc</small><h2>Apparel</h2></div>
   <div class="coming"><p>Sweaters &amp; knits, coming soon.</p><button class="notify">Join the Waitlist</button></div>
 </section>
+
+<section class="view" id="view-subscriptions">
+<div class="subx">
+<span class="subx-badge">Coming Soon</span>
+<h2>SUBSCRIPTIONS</h2>
+<p class="subx-lede">A little luxury, delivered monthly. Every box is a mystery &mdash; a different surprise from Vyxn&rsquo;s Vanity, straight to your door.</p>
+<p class="subx-hint">Swipe to rotate &middot; Select a box &middot; See more</p>
+<div class="subx-stage" id="subx-stage" aria-label="Subscription boxes carousel. Swipe or drag to rotate.">
+  <div class="subx-ring" id="subx-ring"></div>
+</div>
+<div class="subx-navrow">
+  <button class="subx-arrow" id="subx-prev" aria-label="Previous box">&#8249;</button>
+  <div class="subx-dots" id="subx-dots"></div>
+  <button class="subx-arrow" id="subx-next" aria-label="Next box">&#8250;</button>
+</div>
+<div class="subx-detail" id="subx-detail"></div>
+<div class="subx-mystery">
+  <h3>What could be inside?</h3>
+  <p>Your mystery is drawn from a rotating pool of <strong>6 to 12 options</strong> from the Vyxn&rsquo;s Vanity line &mdash; designer perfume, hair care, a satin bonnet or pillowcase, and beauty treasures from some of our biggest brands, including favorites from our Under $99 category. <strong>Every month is different, and no single item is guaranteed</strong> &mdash; that&rsquo;s the thrill of the reveal.</p>
+  <div class="subx-chips">
+    <span class="subx-chip">Designer Perfume</span><span class="subx-chip">Hair Care</span>
+    <span class="subx-chip">Bonnet</span><span class="subx-chip">Pillowcase</span>
+    <span class="subx-chip">Beauty Favorites</span><span class="subx-chip">Under $99</span>
+  </div>
+  <p class="subx-note">Coming Soon &middot; Join the Waitlist<br>Be first to know when subscriptions open</p>
+</div>
+</div>
+</section>
 </main>
 </div>
 <footer>
@@ -283,7 +351,7 @@ footer p{color:#9a9a9a;letter-spacing:.26em;text-transform:uppercase;font-size:1
 </footer>
 <script>
 (function(){
-  var views={home:'view-home',halo:'view-halo',her:'view-her',him:'view-him','gift-sets':'view-gift-sets','best-sellers':'view-best-sellers','under-99':'view-under-99','new-arrivals':'view-new-arrivals','hair-tools':'view-hair-tools',apparel:'view-apparel'};
+  var views={home:'view-home',halo:'view-halo',her:'view-her',him:'view-him','gift-sets':'view-gift-sets','best-sellers':'view-best-sellers','under-99':'view-under-99','new-arrivals':'view-new-arrivals','hair-tools':'view-hair-tools',apparel:'view-apparel',subscriptions:'view-subscriptions'};
   function show(name,push){
     if(!views[name])name='home';
     Object.keys(views).forEach(function(k){
@@ -348,6 +416,89 @@ footer p{color:#9a9a9a;letter-spacing:.26em;text-transform:uppercase;font-size:1
       document.getElementById('waitlist-thanks').style.display='block';
     });
   });
+})();
+</script>
+
+<script>
+(function(){
+var BOXES=[
+ {name:"Luxe Box Junior",price:"$29.99",items:1,vip:false,blurb:"Your first taste of monthly luxury \u2014 one mystery treasure, curated just for you.",
+  detail:"One mystery item each month, drawn from our rotating pool of 6 to 12 options. A beautiful way to begin your Vyxn's Vanity ritual."},
+ {name:"Luxe Box Senior",price:"$49.99",items:1,vip:false,blurb:"The elevated Luxe ritual \u2014 one mystery treasure from our most-loved selections.",
+  detail:"One mystery item each month from the rotating pool, with our most-loved pieces in the mix. Different every month, always a reveal."},
+ {name:"VIP Box",price:"$89.99",items:2,vip:true,blurb:"The VIP experience \u2014 two mystery treasures in every monthly box.",
+  detail:"Two mystery items each month, drawn from the rotating pool of 6 to 12 options across fragrance, hair care, and beauty. No item is guaranteed \u2014 every month brings a new pairing."},
+ {name:"XL VIP Box",price:"$129.99",items:3,vip:true,blurb:"Our grandest monthly ritual \u2014 three mystery treasures, XL luxury.",
+  detail:"Three mystery items each month at our highest tier, drawn from the rotating pool. The fullest expression of the Vyxn's Vanity mystery \u2014 different every month."}
+];
+var ring=document.getElementById('subx-ring'),dotsEl=document.getElementById('subx-dots'),detail=document.getElementById('subx-detail'),stage=document.getElementById('subx-stage');
+if(!ring)return;
+var index=0,angle=0;
+BOXES.forEach(function(b,i){
+  var c=document.createElement('div');
+  c.className='subx-card'+(b.vip?' vip':'');
+  c.style.transform='rotateY('+(i*90)+'deg) translateZ(var(--sub-radius))';
+  c.innerHTML='<div class="subx-vv">VV</div><h3>'+b.name+'</h3>'+
+    '<div class="subx-price">'+b.price+' <small>/ month</small></div>'+
+    '<div class="subx-items">'+b.items+' Mystery Item'+(b.items>1?'s':'')+' Monthly</div>'+
+    '<p>'+b.blurb+'</p>'+
+    '<button class="subx-see" data-i="'+i+'">See More</button>';
+  c.addEventListener('click',function(e){if(e.target.classList.contains('subx-see'))return;goTo(i);});
+  ring.appendChild(c);
+  var d=document.createElement('button');d.className='subx-dot';d.setAttribute('aria-label',b.name);
+  d.addEventListener('click',function(){goTo(i);});dotsEl.appendChild(d);
+});
+ring.querySelectorAll('.subx-see').forEach(function(btn){btn.addEventListener('click',function(e){
+  e.stopPropagation();goTo(+btn.dataset.i);
+  detail.scrollIntoView({behavior:'smooth',block:'center'});
+});});
+function render(){
+  ring.style.transform='rotateY('+angle+'deg)';
+  Array.prototype.forEach.call(dotsEl.children,function(d,i){d.classList.toggle('on',i===index);});
+  var b=BOXES[index];
+  detail.innerHTML='<div class="subx-kicker">Monthly Mystery Box &middot; Coming Soon</div>'+
+    '<h3>'+b.name+'</h3>'+
+    '<div class="subx-dprice">'+b.price+' <small>/ month</small></div>'+
+    '<p>'+b.detail+'</p>'+
+    '<ul>'+
+      '<li>'+b.items+' mystery item'+(b.items>1?'s':'')+' every month</li>'+
+      '<li>Rotating pool of 6 to 12 options from our line</li>'+
+      '<li>Designer perfume, hair care, bonnet or pillowcase, beauty favorites</li>'+
+      '<li>Different every month \u2014 no single item guaranteed</li>'+
+    '</ul>'+
+    '<button class="subx-btn notify" type="button">Join the Waitlist</button>';
+  var nb=detail.querySelector('.notify');
+  if(nb)nb.addEventListener('click',function(){
+    var home=document.querySelector('.side-link[data-view="home"]');
+    if(home)home.click();
+    setTimeout(function(){var em=document.getElementById('waitlist-email');if(em)em.focus();},450);
+  });
+}
+function goTo(i){
+  var diff=((i-index)%4+4)%4;
+  angle-=(diff===3?-90:diff*90);
+  index=i;render();
+}
+document.getElementById('subx-next').addEventListener('click',function(){goTo((index+1)%4);});
+document.getElementById('subx-prev').addEventListener('click',function(){goTo((index+3)%4);});
+var startX=null,dragAngle=0;
+stage.addEventListener('pointerdown',function(e){startX=e.clientX;dragAngle=angle;ring.style.transition='none';try{stage.setPointerCapture(e.pointerId);}catch(err){}});
+stage.addEventListener('pointermove',function(e){if(startX===null)return;angle=dragAngle+(e.clientX-startX)*0.35;ring.style.transform='rotateY('+angle+'deg)';});
+function endDrag(e){
+  if(startX===null)return;
+  var dx=e.clientX-startX;startX=null;ring.style.transition='';
+  if(Math.abs(dx)>40){goTo((index+(dx<0?1:3))%4);}
+  else{angle=-index*90;render();}
+}
+stage.addEventListener('pointerup',endDrag);
+stage.addEventListener('pointercancel',endDrag);
+var wheelLock=false;
+stage.addEventListener('wheel',function(e){
+  if(wheelLock||Math.abs(e.deltaY)<24)return;
+  wheelLock=true;setTimeout(function(){wheelLock=false;},650);
+  goTo((index+(e.deltaY>0?1:3))%4);
+},{passive:true});
+render();
 })();
 </script>
 </body>
