@@ -23,9 +23,11 @@ jobs:
           ]
           card = '<article style="background:#0b0b0b;border:1px solid #c9a24b;border-radius:18px;overflow:hidden;text-align:center;padding-bottom:22px;box-shadow:0 18px 40px rgba(0,0,0,.45)"><img src="{img}" alt="{name}" style="width:100%;height:auto;display:block"><h3 style="color:#f5e6c4;font-family:Georgia,serif;font-size:1.35rem;line-height:1.25;margin:20px 16px 8px">{name}</h3><p style="color:#d4af37;font-size:1.3rem;font-weight:700;margin:0 0 18px">$149.99</p><a href="{url}" style="display:inline-block;background:#c9a24b;color:#000;padding:12px 30px;border-radius:999px;text-decoration:none;font-weight:700;letter-spacing:.04em">Buy Now</a></article>'
           cards = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:1200px;margin:32px auto 0;padding:0 16px;box-sizing:border-box">' + ''.join(card.format(name=n, img=i, url=u) for n, i, u in products) + '</div>'
-          m = re.search(r'<(section)[^>]*\bid=["\']gift-sets["\'][^>]*>', s)
-          assert m, 'gift-sets section not found'
+          m = re.search(r'<([a-zA-Z][\w-]*)[^>]*\bid=["\']gift-sets["\'][^>]*>', s)
+          assert m, 'gift-sets element not found'
           tag = m.group(1); start = m.end(); depth = 1; end = None
+          print('gift-sets opening tag:', m.group(0)[:300])
+          assert tag.lower() not in ('a','button','nav','header','footer','main','body','html')
           for mm in re.finditer(r'</?' + tag + r'\b[^>]*>', s[start:]):
               tok = mm.group(0)
               if tok.startswith('</'):
@@ -37,6 +39,9 @@ jobs:
           assert end, 'gift-sets closing tag not found'
           inner = s[start:end]
           print('gift-sets inner length', len(inner))
+          print('gift-sets inner preview', re.sub(r'data:image[^"\']+', 'DATA', inner)[:1500])
+          assert len(inner) < 50000, 'gift-sets container too large, refusing'
+          assert 'gift' in inner.lower()
           heading = re.search(r'<h[12][^>]*>.*?</h[12]>', inner, re.S | re.I)
           prefix = inner[:heading.end()] if heading else ''
           for t in ('div', 'header'):
