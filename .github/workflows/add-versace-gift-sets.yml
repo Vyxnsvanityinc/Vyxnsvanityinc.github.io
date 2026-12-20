@@ -8,58 +8,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Patch Gift Sets section
+      - name: Diagnose index structure
         run: |
           python3 <<'PY'
           import re, pathlib
-          p = pathlib.Path('index.html')
-          s = p.read_text(encoding='utf-8')
-          assert 'Versace Yellow Diamond Gift Set' not in s, 'already added'
-          products = [
-            ('Versace Yellow Diamond Gift Set', 'media-generation-edit-the-first-image-only-chan-0-aed273d9-a85d-4947-a7af-8b59db81952a.webp', 'https://pay.vyxnsvanityinc.com/versace-yellow-diamond-gift'),
-            ('Versace Bright Crystal Gift Set', 'media-generation-edit-the-first-image-only-chan-0-7e5e8057-ecf1-4fbd-a7fc-fa913e7feabc.webp', 'https://pay.vyxnsvanityinc.com/versace-bright-crystal-gift'),
-            ('Versace Eros Pour Femme Gift Set', 'media-generation-edit-the-first-image-only-chan-0-b0570615-df41-4fb6-862b-1119c546ed69.webp', 'https://pay.vyxnsvanityinc.com/versace-eros-pour-femme-gif'),
-            ('Versace Dylan Blue Gift Set', 'media-generation-edit-the-first-image-only-chan-0-80542663-d942-4591-bb05-d9ca9c6f1097.webp', 'https://pay.vyxnsvanityinc.com/versace-dylan-blue-gift-set'),
-          ]
-          card = '<article style="background:#0b0b0b;border:1px solid #c9a24b;border-radius:18px;overflow:hidden;text-align:center;padding-bottom:22px;box-shadow:0 18px 40px rgba(0,0,0,.45)"><img src="{img}" alt="{name}" style="width:100%;height:auto;display:block"><h3 style="color:#f5e6c4;font-family:Georgia,serif;font-size:1.35rem;line-height:1.25;margin:20px 16px 8px">{name}</h3><p style="color:#d4af37;font-size:1.3rem;font-weight:700;margin:0 0 18px">$149.99</p><a href="{url}" style="display:inline-block;background:#c9a24b;color:#000;padding:12px 30px;border-radius:999px;text-decoration:none;font-weight:700;letter-spacing:.04em">Buy Now</a></article>'
-          cards = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:1200px;margin:32px auto 0;padding:0 16px;box-sizing:border-box">' + ''.join(card.format(name=n, img=i, url=u) for n, i, u in products) + '</div>'
-          m = re.search(r'<([a-zA-Z][\w-]*)[^>]*\bid=["\']gift-sets["\'][^>]*>', s)
-          assert m, 'gift-sets element not found'
-          tag = m.group(1); start = m.end(); depth = 1; end = None
-          print('gift-sets opening tag:', m.group(0)[:300])
-          assert tag.lower() not in ('a','button','nav','header','footer','main','body','html')
-          for mm in re.finditer(r'</?' + tag + r'\b[^>]*>', s[start:]):
-              tok = mm.group(0)
-              if tok.startswith('</'):
-                  depth -= 1
-                  if depth == 0:
-                      end = start + mm.start(); break
-              elif not tok.endswith('/>'):
-                  depth += 1
-          assert end, 'gift-sets closing tag not found'
-          inner = s[start:end]
-          print('gift-sets inner length', len(inner))
-          print('gift-sets inner preview', re.sub(r'data:image[^"\']+', 'DATA', inner)[:1500])
-          assert len(inner) < 50000, 'gift-sets container too large, refusing'
-          assert 'gift' in inner.lower()
-          heading = re.search(r'<h[12][^>]*>.*?</h[12]>', inner, re.S | re.I)
-          prefix = inner[:heading.end()] if heading else ''
-          for t in ('div', 'header'):
-              opens = len(re.findall(r'<' + t + r'\b[^>]*>', prefix, re.I))
-              closes = len(re.findall(r'</' + t + r'>', prefix, re.I))
-              prefix += ('</' + t + '>') * max(0, opens - closes)
-          s = s[:start] + prefix + cards + s[end:]
-          for n, i, u in products:
-              assert n in s and i in s and u in s
-          assert s.count('$149.99') >= 4
-          p.write_text(s, encoding='utf-8')
-          print('patched index.html')
+          s = pathlib.Path('index.html').read_text(encoding='utf-8')
+          print('length', len(s))
+          clean = re.sub(r'data:image[^"\' ]+', 'DATAIMAGE', s)
+          clean = re.sub(r'[A-Za-z0-9+/=]{300,}', 'LONGB64', clean)
+          for term in ['Gift Sets','gift-sets','giftSets','Curated','coming soon','Dolce','category','pay.vyxns','products','PRODUCTS','for-her','For Her']:
+              idx = [m.start() for m in re.finditer(re.escape(term), clean, re.I)]
+              print('\n=== TERM', term, 'count', len(idx), 'first', idx[:5])
+              for i in idx[:3]:
+                  print(clean[max(0,i-500):i+900].replace('\n',' | '))
+                  print('---')
           PY
-      - name: Commit
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          git rm .github/workflows/add-versace-gift-sets.yml
-          git commit -m "Add Versace gift sets to Gift Sets"
-          git push
