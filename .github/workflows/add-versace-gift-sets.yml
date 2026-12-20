@@ -8,18 +8,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Diagnose index structure
+      - name: Patch Gift Sets section
         run: |
           python3 <<'PY'
-          import re, pathlib
-          s = pathlib.Path('index.html').read_text(encoding='utf-8')
-          print('length', len(s))
-          clean = re.sub(r'data:image[^"\' ]+', 'DATAIMAGE', s)
-          clean = re.sub(r'[A-Za-z0-9+/=]{300,}', 'LONGB64', clean)
-          for term in ['Gift Sets','gift-sets','giftSets','Curated','coming soon','Dolce','category','pay.vyxns','products','PRODUCTS','for-her','For Her']:
-              idx = [m.start() for m in re.finditer(re.escape(term), clean, re.I)]
-              print('\n=== TERM', term, 'count', len(idx), 'first', idx[:5])
-              for i in idx[:3]:
-                  print(clean[max(0,i-500):i+900].replace('\n',' | '))
-                  print('---')
+          import pathlib
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          assert 'Versace Yellow Diamond Gift Set' not in s, 'already added'
+          products = [
+            ('Versace Yellow Diamond Gift Set', 'media-generation-edit-the-first-image-only-chan-0-aed273d9-a85d-4947-a7af-8b59db81952a.webp', 'https://pay.vyxnsvanityinc.com/versace-yellow-diamond-gift'),
+            ('Versace Bright Crystal Gift Set', 'media-generation-edit-the-first-image-only-chan-0-7e5e8057-ecf1-4fbd-a7fc-fa913e7feabc.webp', 'https://pay.vyxnsvanityinc.com/versace-bright-crystal-gift'),
+            ('Versace Eros Pour Femme Gift Set', 'media-generation-edit-the-first-image-only-chan-0-b0570615-df41-4fb6-862b-1119c546ed69.webp', 'https://pay.vyxnsvanityinc.com/versace-eros-pour-femme-gif'),
+            ('Versace Dylan Blue Gift Set', 'media-generation-edit-the-first-image-only-chan-0-80542663-d942-4591-bb05-d9ca9c6f1097.webp', 'https://pay.vyxnsvanityinc.com/versace-dylan-blue-gift-set'),
+          ]
+          card = '<article style="background:#0b0b0b;border:1px solid #262626;border-radius:18px;overflow:hidden;text-align:center;padding-bottom:26px"><img src="{img}" alt="{name}" style="width:100%;height:auto;display:block"><h3 style="font-family:\'Cormorant Garamond\',Georgia,serif;font-weight:500;font-size:30px;line-height:1.2;color:#ededed;margin:22px 16px 8px">{name}</h3><p style="font-size:32px;color:#ededed;margin:0 0 20px">$149.99</p><a href="{url}" style="display:inline-block;border:1px solid #dfe6f5;border-radius:999px;padding:14px 40px;letter-spacing:.22em;font-size:13px;color:#fff;text-decoration:none">ORDER NOW</a></article>'
+          cards = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:1200px;margin:32px auto 0;padding:0 16px;box-sizing:border-box">' + ''.join(card.format(name=n, img=i, url=u) for n, i, u in products) + '</div>'
+          old = '<div class="coming"><p>Curated sets for giving, coming soon.</p><button class="notify">Join the Waitlist</button></div>'
+          assert s.count(old) == 1, s.count(old)
+          assert '<section class="view" id="view-gift-sets">' in s
+          s = s.replace(old, cards)
+          for n, i, u in products:
+              assert n in s and i in s and u in s
+          p.write_text(s, encoding='utf-8')
+          print('patched index.html')
           PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git rm .github/workflows/add-versace-gift-sets.yml
+          git commit -m "Add Versace gift sets to Gift Sets"
+          git push
